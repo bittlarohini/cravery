@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cravery - Where Every Bite Tells a Story</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #ff9a8b;
+            --secondary-color: #a8e6cf;
+            --accent-color: #ffd3a5;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --cream: #fef9e7;
+            --lavender: #e8d5ff;
+            --peach: #ffb3ba;
+            --mint: #baffc9;
+            --sky: #bae1ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .btn-custom {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 154, 139, 0.3);
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 154, 139, 0.4);
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--lavender) 50%, var(--peach) 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="%23ffffff" opacity="0.1"/><circle cx="30" cy="30" r="0.5" fill="%23ffffff" opacity="0.1"/><circle cx="70" cy="20" r="0.8" fill="%23ffffff" opacity="0.1"/><circle cx="50" cy="70" r="0.6" fill="%23ffffff" opacity="0.1"/><circle cx="90" cy="50" r="0.4" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .floating-food {
+            position: absolute;
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        .floating-food:nth-child(1) {
+            top: 20%;
+            right: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-food:nth-child(2) {
+            bottom: 20%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-food:nth-child(3) {
+            top: 60%;
+            right: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* About Section */
+        .about {
+            background: var(--cream);
+        }
+
+        .about-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 154, 139, 0.1);
+        }
+
+        .about-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        /* Menu Section */
+        .menu {
+            background: linear-gradient(135deg, var(--mint) 0%, var(--sky) 100%);
+        }
+
+        .menu-category {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .menu-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item-info h5 {
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .menu-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Special Dishes Carousel */
+        .special-dishes {
+            background: var(--lavender);
+        }
+
+        .dish-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .dish-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .dish-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .dish-content {
+            padding: 1.5rem;
+        }
+
+        .dish-rating {
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Ambience Section */
+        .ambience {
+            background: var(--peach);
+        }
+
+        .ambience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .ambience-item {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .ambience-item:hover {
+            transform: scale(1.05);
+        }
+
+        .ambience-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .ambience-content {
+            padding: 1.5rem;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: var(--sky);
+        }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 1rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .testimonial-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stars {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--mint);
+        }
+
+        .contact-info {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: white;
+        }
+
+        .form-control {
+            border-radius: 15px;
+            border: 2px solid #eee;
+            padding: 15px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(255, 154, 139, 0.25);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            color: white;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 154, 139, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .floating-food {
+                display: none;
+            }
+            
+            .ambience-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">Cravery</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#specials">Specials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ambience">Ambience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1>Where Every Bite Tells a Story</h1>
+                        <p>Experience culinary excellence at Cravery, where fresh ingredients meet passionate cooking to create unforgettable flavors that will leave you craving for more.</p>
+                        <div class="d-flex gap-3">
+                            <a href="#menu" class="btn btn-custom">Explore Menu</a>
+                            <a href="#contact" class="btn btn-outline-dark">Book Table</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="position-relative">
+                        <div class="floating-food">
+                            <i class="fas fa-pizza-slice fa-3x" style="color: var(--primary-color);"></i>
+                        </div>
+                        <div class="floating-food">
+                            <i class="fas fa-hamburger fa-3x" style="color: var(--secondary-color);"></i>
+                        </div>
+                        <div class="floating-food">
+                            <i class="fas fa-ice-cream fa-3x" style="color: var(--accent-color);"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-3">About Cravery</h2>
+                    <p class="lead">Discover the passion behind every plate</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="about-card text-center fade-in">
+                        <div class="about-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h4>Made with Love</h4>
+                        <p>Every dish is crafted with passion and love, using the finest ingredients sourced locally to bring you authentic flavors.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="about-card text-center fade-in">
+                        <div class="about-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h4>Fresh Ingredients</h4>
+                        <p>We believe in farm-to-table freshness, working closely with local farmers to ensure every ingredient meets our quality standards.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="about-card text-center fade-in">
+                        <div class="about-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h4>Family Tradition</h4>
+                        <p>Founded in 2015, Cravery has been serving the community with time-honored recipes passed down through generations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu section-padding">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-3">Our Menu</h2>
+                    <p class="lead">Delicious choices for every craving</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="menu-category fade-in">
+                        <h3 class="mb-4 text-center">
+                            <i class="fas fa-coffee me-2" style="color: var(--primary-color);"></i>
+                            Breakfast & Coffee
+                        </h3>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Classic Pancakes</h5>
+                                <p>Fluffy pancakes served with maple syrup and fresh berries</p>
+                            </div>
+                            <span class="menu-price">$12</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Avocado Toast</h5>
+                                <p>Artisan bread topped with smashed avocado, cherry tomatoes</p>
+                            </div>
+                            <span class="menu-price">$14</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Specialty Coffee</h5>
+                                <p>Freshly roasted single-origin coffee beans</p>
+                            </div>
+                            <span class="menu-price">$6</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>French Toast</h5>
+                                <p>Brioche bread with cinnamon, vanilla, and powdered sugar</p>
+                            </div>
+                            <span class="menu-price">$13</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="menu-category fade-in">
+                        <h3 class="mb-4 text-center">
+                            <i class="fas fa-utensils me-2" style="color: var(--secondary-color);"></i>
+                            Main Courses
+                        </h3>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Grilled Salmon</h5>
+                                <p>Atlantic salmon with lemon herb butter and seasonal vegetables</p>
+                            </div>
+                            <span class="menu-price">$28</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Truffle Pasta</h5>
+                                <p>Handmade fettuccine with truffle cream sauce and parmesan</p>
+                            </div>
+                            <span class="menu-price">$24</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Wagyu Burger</h5>
+                                <p>Premium wagyu beef with caramelized onions and aged cheddar</p>
+                            </div>
+                            <span class="menu-price">$32</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Vegetarian Bowl</h5>
+                                <p>Quinoa, roasted vegetables, and tahini dressing</p>
+                            </div>
+                            <span class="menu-price">$18</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="menu-category fade-in">
+                        <h3 class="mb-4 text-center">
+                            <i class="fas fa-wine-glass me-2" style="color: var(--accent-color);"></i>
+                            Beverages
+                        </h3>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Fresh Fruit Smoothies</h5>
+                                <p>Seasonal fruits blended with yogurt and honey</p>
+                            </div>
+                            <span class="menu-price">$8</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Artisan Cocktails</h5>
+                                <p>Handcrafted cocktails with premium spirits</p>
+                            </div>
+                            <span class="menu-price">$15</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>House Wine Selection</h5>
+                                <p>Curated wines from local and international vineyards</p>
+                            </div>
+                            <span class="menu-price">$12</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Herbal Teas</h5>
+                                <p>Organic herbal tea blends for relaxation</p>
+                            </div>
+                            <span class="menu-price">$5</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="menu-category fade-in">
+                        <h3 class="mb-4 text-center">
+                            <i class="fas fa-ice-cream me-2" style="color: var(--peach);"></i>
+                            Desserts
+                        </h3>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Chocolate Lava Cake</h5>
+                                <p>Warm chocolate cake with molten center and vanilla ice cream</p>
+                            </div>
+                            <span class="menu-price">$12</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Crème Brûlée</h5>
+                                <p>Classic French custard with caramelized sugar top</p>
+                            </div>
+                            <span class="menu-price">$10</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Seasonal Cheesecake</h5>
+                                <p>New York style cheesecake with seasonal fruit topping</p>
+                            </div>
+                            <span class="menu-price">$9</span>
+                        </div>
+                        <div class="menu-item">
+                            <div class="menu-item-info">
+                                <h5>Artisan Gelato</h5>
+                                <p>House-made gelato in rotating flavors</p>
+                            </div>
+                            <span class="menu-price">$7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Dishes Carousel -->
+    <section id="specials" class="special-dishes section-padding">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-3">Chef's Special Dishes</h2>
+                    <p class="lead">Signature creations that define our culinary excellence</p>
+                </div>
+            </div>
+            <div id="specialsCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                <div class="dish-card">
+                                    <div class="dish-image" style="background-image: url(ribeye.jpg);">
+                                        <span class="dish-badge">Chef's Choice</span>
+                                    </div>
+                                    <div class="dish-content">
+                                        <div class="dish-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <h4>Prime Ribeye Steak</h4>
+                                        <p>28-day dry-aged ribeye with truffle butter, roasted vegetables, and red wine reduction.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="h5 mb-0 text-primary">$45</span>
+                                            <button class="btn btn-custom btn-sm">Order Now</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="dish-card">
+                                    <div class="dish-image" style="background-image: url(med.jpg);">
+                                        <span class="dish-badge">Popular</span>
+                                    </div>
+                                    <div class="dish-content">
+                                        <div class="dish-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <h4>Mediterranean Seafood</h4>
+                                        <p>Fresh lobster, grilled octopus, and pan-seared scallops with lemon herb sauce.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="h5 mb-0 text-primary">$38</span>
+                                            <button class="btn btn-custom btn-sm">Order Now</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="dish-card">
+                                    <div class="dish-image" style="background-image: url(truffle.jpg);">
+                                        <span class="dish-badge">New</span>
+                                    </div>
+                                    <div class="dish-content">
+                                        <div class="dish-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <h4>Truffle Margherita</h4>
+                                        <p>Wood-fired pizza with truffle oil, fresh mozzarella, basil, and cherry tomatoes.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="h5 mb-0 text-primary">$22</span>
+                                            <button class="btn btn-custom btn-sm">Order Now</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                <div class="dish-card">
+                                    <div class="dish-image" style="background-image: url(gourmetburger.jpg);">
+                                        <span class="dish-badge">Signature</span>
+                                    </div>
+                                    <div class="dish-content">
+                                        <div class="dish-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="far fa-star"></i>
+                                        </div>
+                                        <h4>Cravery Special Burger</h4>
+                                        <p>Double wagyu patty with bacon, cheese, caramelized onions, and secret sauce.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="h5 mb-0 text-primary">$28</span>
+                                            <button class="btn btn-custom btn-sm">Order Now</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="dish-card">
+                                    <div class="dish-image" style="background-image: url(buddhabowl.jpg);">
+                                        <span class="dish-badge">Healthy</span>
+                                    </div>
+                                    <div class="dish-content">
+                                        <div class="dish-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <h4>Buddha Bowl Supreme</h4>
+                                        <p>Quinoa, roasted vegetables, avocado, nuts, and tahini-lemon dressing.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="h5 mb-0 text-primary">$19</span>
+                                            <button class="btn btn-custom btn-sm">Order Now</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="dish-card">
+                                    <div class="dish-image" style="background-image: url(choclatesymp.jpg);">
+                                        <span class="dish-badge">Sweet</span>
+                                    </div>
+                                    <div class="dish-content">
+                                        <div class="dish-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                        <h4>Chocolate Symphony</h4>
+                                        <p>Dark chocolate mousse, berry compote, and gold leaf garnish.</p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="h5 mb-0 text-primary">$15</span>
+                                            <button class="btn btn-custom btn-sm">Order Now</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#specialsCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#specialsCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ambience Section -->
+    <section id="ambience" class="ambience section-padding">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-3">Our Ambience</h2>
+                    <p class="lead">Experience dining in perfect harmony with nature and comfort</p>
+                </div>
+            </div>
+            <div class="ambience-grid">
+                <div class="ambience-item fade-in">
+                    <div class="ambience-image" style="background-image: url(cozyindoor.jpg);"></div>
+                    <div class="ambience-content">
+                        <h4>Cozy Indoor Seating</h4>
+                        <p>Warm lighting, comfortable seating, and rustic decor create the perfect atmosphere for intimate dining experiences.</p>
+                    </div>
+                </div>
+                <div class="ambience-item fade-in">
+                    <div class="ambience-image" style="background-image: url(terrace.jpg);"></div>
+                    <div class="ambience-content">
+                        <h4>Garden Terrace</h4>
+                        <p>Al fresco dining surrounded by lush greenery and fairy lights, perfect for romantic evenings and special celebrations.</p>
+                    </div>
+                </div>
+                <div class="ambience-item fade-in">
+                    <div class="ambience-image" style="background-image: url(dining.jpg);"></div>
+                    <div class="ambience-content">
+                        <h4>Private Dining Rooms</h4>
+                        <p>Exclusive spaces for business meetings, family gatherings, and special occasions with personalized service.</p>
+                    </div>
+                </div>
+                <div class="ambience-item fade-in">
+                    <div class="ambience-image" style="background-image: url(lounge.jpg);"></div>
+                    <div class="ambience-content">
+                        <h4>Rooftop Lounge</h4>
+                        <p>Panoramic city views with craft cocktails and live music on weekends, creating an unforgettable dining experience.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section-padding">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-3">What Our Customers Say</h2>
+                    <p class="lead">Hear from those who've experienced the Cravery difference</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card fade-in">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-3">"Absolutely amazing food and service! The truffle pasta was divine, and the atmosphere made our anniversary dinner perfect. We'll definitely be coming back!"</p>
+                        <h5>Sarah Johnson</h5>
+                        <small class="text-muted">Food Blogger</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card fade-in">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-3">"The best dining experience in the city! Every dish was crafted to perfection, and the staff made us feel like family. The rooftop terrace is breathtaking!"</p>
+                        <h5>Michael Chen</h5>
+                        <small class="text-muted">Business Executive</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="testimonial-card fade-in">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-3">"Cravery exceeded all expectations! From the fresh ingredients to the innovative menu, everything was outstanding. The chocolate symphony dessert is a must-try!"</p>
+                        <h5>Emily Rodriguez</h5>
+                        <small class="text-muted">Chef & Critic</small>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="testimonial-card fade-in">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-3">"Perfect venue for our corporate event. The private dining room was elegant, the food was exceptional, and the service was impeccable. Highly recommend!"</p>
+                        <h5>David Thompson</h5>
+                        <small class="text-muted">Event Planner</small>
+                    </div>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <div class="testimonial-card fade-in">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-3">"As a vegetarian, I was thrilled with the variety and creativity of plant-based options. The Buddha bowl was incredibly fresh and flavorful!"</p>
+                        <h5>Lisa Patel</h5>
+                        <small class="text-muted">Nutritionist</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section-padding">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-12">
+                    <h2 class="display-4 mb-3">Get In Touch</h2>
+                    <p class="lead">Ready to experience Cravery? We'd love to hear from you</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="contact-info">
+                        <h4 class="mb-4">Contact Information</h4>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h6>Address</h6>
+                                <p>123 Culinary Street, Foodie District<br>Hyderabad, Telangana 500001</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h6>Phone</h6>
+                                <p>+91 40 1234 5678<br>+91 98765 43210</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h6>Email</h6>
+                                <p>hello@cravery.com<br>reservations@cravery.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h6>Hours</h6>
+                                <p>Mon-Thu: 11AM - 10PM<br>Fri-Sun: 11AM - 11PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <form class="bg-white p-4 rounded shadow">
+                        <h4 class="mb-4">Make a Reservation</h4>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="text" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="email" class="form-control" placeholder="Email Address" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="tel" class="form-control" placeholder="Phone Number" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="number" class="form-control" placeholder="Number of Guests" min="1" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <input type="date" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <input type="time" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <select class="form-control" required>
+                                <option value="">Select Dining Area</option>
+                                <option value="indoor">Indoor Seating</option>
+                                <option value="garden">Garden Terrace</option>
+                                <option value="private">Private Dining Room</option>
+                                <option value="rooftop">Rooftop Lounge</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="3" placeholder="Special Requests or Dietary Requirements"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-custom w-100">Reserve Table</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="mb-3">Cravery</h3>
+                    <p>Where every bite tells a story. Experience culinary excellence with fresh ingredients, passionate cooking, and unforgettable flavors.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-light">Home</a></li>
+                        <li><a href="#about" class="text-light">About</a></li>
+                        <li><a href="#menu" class="text-light">Menu</a></li>
+                        <li><a href="#specials" class="text-light">Specials</a></li>
+                        <li><a href="#contact" class="text-light">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Services</h5>
+                    <ul class="list-unstyled">
+                        <li class="text-light">Dine-in</li>
+                        <li class="text-light">Takeaway</li>
+                        <li class="text-light">Catering</li>
+                        <li class="text-light">Private Events</li>
+                        <li class="text-light">Corporate Dining</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h5>Newsletter</h5>
+                    <p class="text-light">Subscribe to get updates on new dishes and special offers.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-custom" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: #555;">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-light">&copy; 2025 Cravery. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light me-3">Privacy Policy</a>
+                    <a href="#" class="text-light">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 2px 30px rgba(0, 0, 0, 0.15)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission handling
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Create success message
+            const successMessage = document.createElement('div');
+            successMessage.className = 'alert alert-success mt-3';
+            successMessage.innerHTML = '<i class="fas fa-check-circle me-2"></i>Thank you! Your reservation request has been submitted. We\'ll contact you shortly to confirm.';
+            
+            // Insert after form
+            this.parentNode.insertBefore(successMessage, this.nextSibling);
+            
+            // Reset form
+            this.reset();
+            
+            // Remove success message after 5 seconds
+            setTimeout(() => {
+                successMessage.remove();
+            }, 5000);
+        });
+
+        // Add loading animation to buttons
+        document.querySelectorAll('.btn-custom').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.type !== 'submit') {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Processing...';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                    }, 2000);
+                }
+            });
+        });
+
+        // Auto-rotate special dishes carousel
+        const carousel = document.querySelector('#specialsCarousel');
+        if (carousel) {
+            const carouselInstance = new bootstrap.Carousel(carousel, {
+                interval: 5000,
+                wrap: true
+            });
+        }
+
+        // Add hover effects to menu items
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(10px)';
+                this.style.transition = 'all 0.3s ease';
+                this.style.backgroundColor = 'rgba(255, 154, 139, 0.05)';
+                this.style.borderRadius = '10px';
+                this.style.padding = '1rem 15px';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(0)';
+                this.style.backgroundColor = 'transparent';
+                this.style.padding = '1rem 0';
+            });
+        });
+
+        // Add floating animation to food icons in hero
+        document.querySelectorAll('.floating-food').forEach((element, index) => {
+            element.style.animationDelay = `${index * 2}s`;
+        });
+
+        // Newsletter subscription
+        document.querySelector('.input-group button').addEventListener('click', function() {
+            const emailInput = this.previousElementSibling;
+            const email = emailInput.value.trim();
+            
+            if (email && email.includes('@')) {
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i>';
+                this.classList.add('btn-success');
+                this.classList.remove('btn-custom');
+                
+                // Show success message
+                const successMsg = document.createElement('small');
+                successMsg.className = 'text-success d-block mt-2';
+                successMsg.innerHTML = '<i class="fas fa-check-circle me-1"></i>Successfully subscribed!';
+                this.parentElement.parentElement.appendChild(successMsg);
+                
+                emailInput.value = '';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.classList.remove('btn-success');
+                    this.classList.add('btn-custom');
+                    successMsg.remove();
+                }, 3000);
+            } else {
+                emailInput.focus();
+                emailInput.style.borderColor = '#dc3545';
+                setTimeout(() => {
+                    emailInput.style.borderColor = '#eee';
+                }, 2000);
+            }
+        });
+
+        // Add parallax effect to hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            const rate = scrolled * -0.5;
+            
+            if (hero) {
+                hero.style.transform = `translateY(${rate}px)`;
+            }
+        });
+
+        // Add click animation to dish cards
+        document.querySelectorAll('.dish-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+
+        // Typewriter effect for hero text
+        function typeWriter(element, text, speed = 50) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            
+            type();
+        }
+
+        // Initialize typewriter effect after page load
+        window.addEventListener('load', function() {
+            const heroTitle = document.querySelector('.hero h1');
+            const originalText = heroTitle.textContent;
+            setTimeout(() => {
+                typeWriter(heroTitle, originalText, 100);
+            }, 1000);
+        });
+
+        // Add ripple effect to buttons
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.className = 'ripple';
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add CSS for ripple effect
+        const rippleStyle = document.createElement('style');
+        rippleStyle.textContent = `
+            .btn {
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .ripple {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.6);
+                transform: scale(0);
+                animation: ripple-animation 0.6s linear;
+                pointer-events: none;
+            }
+            
+            @keyframes ripple-animation {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(rippleStyle);
+
+        // Add number counter animation for stats
+        function animateCounter(element, target, duration = 2000) {
+            let start = 0;
+            const increment = target / (duration / 16);
+            
+            function updateCounter() {
+                start += increment;
+                if (start < target) {
+                    element.textContent = Math.floor(start);
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target;
+                }
+            }
+            
+            updateCounter();
+        }
+
+        // Intersection observer for counters
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.classList.contains('counted')) {
+                    const target = parseInt(entry.target.dataset.target);
+                    animateCounter(entry.target, target);
+                    entry.target.classList.add('counted');
+                }
+            });
+        });
+
+        // Add some stats to about section
+        const aboutSection = document.querySelector('#about .container');
+        const statsRow = document.createElement('div');
+        statsRow.className = 'row text-center mt-5';
+        statsRow.innerHTML = `
+            <div class="col-md-3 mb-3">
+                <div class="about-card">
+                    <h2 class="counter" data-target="1000">0</h2>
+                    <p>Happy Customers</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="about-card">
+                    <h2 class="counter" data-target="150">0</h2>
+                    <p>Menu Items</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="about-card">
+                    <h2 class="counter" data-target="8">0</h2>
+                    <p>Years Experience</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="about-card">
+                    <h2 class="counter" data-target="50">0</h2>
+                    <p>Staff Members</p>
+                </div>
+            </div>
+        `;
+        
+        aboutSection.appendChild(statsRow);
+
+        // Observe counters
+        document.querySelectorAll('.counter').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // Add scroll progress indicator
+        const progressBar = document.createElement('div');
+        progressBar.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            z-index: 9999;
+            transition: width 0.1s ease;
+        `;
+        document.body.appendChild(progressBar);
+
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            progressBar.style.width = scrollPercent + '%';
+        });
+
+        // Add back to top button
+        const backToTop = document.createElement('button');
+        backToTop.innerHTML = '<i class="fas fa-arrow-up"></i>';
+        backToTop.className = 'btn btn-custom back-to-top';
+        backToTop.style.cssText = `
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        `;
+
+        document.body.appendChild(backToTop);
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTop.style.display = 'block';
+            } else {
+                backToTop.style.display = 'none';
+            }
+        });
+
+        // Add loading screen
+        const loadingScreen = document.createElement('div');
+        loadingScreen.className = 'loading-screen';
+        loadingScreen.innerHTML = `
+            <div class="loading-content">
+                <div class="loading-logo">Cravery</div>
+                <div class="loading-spinner">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+                <p>Preparing your culinary experience...</p>
+            </div>
+        `;
+
+        const loadingStyle = document.createElement('style');
+        loadingStyle.textContent = `
+            .loading-screen {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, var(--cream) 0%, var(--lavender) 50%, var(--peach) 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                transition: opacity 0.5s ease;
+            }
+
+            .loading-content {
+                text-align: center;
+                color: var(--text-dark);
+            }
+
+            .loading-logo {
+                font-family: 'Playfair Display', serif;
+                font-size: 3rem;
+                font-weight: 700;
+                background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                margin-bottom: 2rem;
+            }
+
+            .loading-spinner {
+                display: flex;
+                justify-content: center;
+                margin-bottom: 1rem;
+            }
+
+            .loading-spinner div {
+                width: 12px;
+                height: 12px;
+                border-radius: 50%;
+                background: var(--primary-color);
+                margin: 0 3px;
+                animation: loading-bounce 1.4s infinite ease-in-out both;
+            }
+
+            .loading-spinner div:nth-child(1) { animation-delay: -0.32s; }
+            .loading-spinner div:nth-child(2) { animation-delay: -0.16s; }
+            .loading-spinner div:nth-child(3) { animation-delay: 0s; }
+            .loading-spinner div:nth-child(4) { animation-delay: 0.16s; }
+
+            @keyframes loading-bounce {
+                0%, 80%, 100% {
+                    transform: scale(0);
+                } 40% {
+                    transform: scale(1);
+                }
+            }
+        `;
+
+        document.head.appendChild(loadingStyle);
+        document.body.prepend(loadingScreen);
+
+        // Remove loading screen after page load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.remove();
+                }, 500);
+            }, 2000);
+        });
+
+        console.log('🍴 Cravery website loaded successfully! Welcome to our culinary world.');
+    </script>
+</body>
+</html>
